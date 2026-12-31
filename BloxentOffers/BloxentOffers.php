@@ -22,7 +22,7 @@ use Paymenter\Extensions\Others\BloxentOffers\Models\Group;
 #[ExtensionMeta(
     name: 'Offers',
     description: 'Sales that apply by themselves, coupons by link, prices for groups, suggestions in the cart and planned prices.',
-    version: '1.0.0',
+    version: '1.0.1',
     author: 'Bloxent by Zrzur',
     url: 'https://github.com/bloxent/paymenter-offers',
     icon: 'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjggMTI4IiBmaWxsPSJub25lIj48cGF0aCBkPSJNNjIgMTJIMTAyYTE0IDE0IDAgMCAxIDE0IDE0VjY2YTEwIDEwIDAgMCAxLTMgN0w3MyAxMTNhMTAgMTAgMCAwIDEtMTQgMEwxNSA2OWExMCAxMCAwIDAgMSAwLTE0TDU1IDE1YTEwIDEwIDAgMCAxIDctM1oiIGZpbGw9IiNGMkFCNjIiLz48Y2lyY2xlIGN4PSI5NSIgY3k9IjMzIiByPSI4IiBmaWxsPSIjN0E0QTFDIi8+PHBhdGggZD0iTTQ2IDc4TDc4IDU4IiBzdHJva2U9IiNFQUU2RkMiIHN0cm9rZS13aWR0aD0iOSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBmaWxsPSJub25lIi8+PGNpcmNsZSBjeD0iNTEiIGN5PSI1NyIgcj0iNy41IiBmaWxsPSIjRUFFNkZDIi8+PGNpcmNsZSBjeD0iNzQiIGN5PSI4MCIgcj0iNy41IiBmaWxsPSIjRUFFNkZDIi8+PC9zdmc+',
