@@ -19,6 +19,14 @@ class Fit
         return $next($request);
     }
 
+    /** A larger one or a longer time instead of what is in the cart. */
+    public function larger(Request $request): RedirectResponse
+    {
+        $done = ($cart = Cart::get())->exists && Larger::take($cart, $request->integer('item'), $request->integer('product'), $request->integer('plan'));
+
+        return redirect()->route('cart')->with('notification', ['message' => __($done ? 'bxoffers::w.changed' : 'bxoffers::w.not_changed'), 'type' => $done ? 'success' : 'error']);
+    }
+
     /** /deal/WINTER: remembers the offer for this visit and leads to where it is good. */
     public function open(Request $request, string $code): RedirectResponse
     {

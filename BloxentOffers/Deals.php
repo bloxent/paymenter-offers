@@ -68,6 +68,14 @@ class Deals
         });
     }
 
+    /** What is in the cart, without any offer. */
+    public static function sum(Cart $cart): float
+    {
+        $plain = (clone $cart)->setAttribute('coupon_id', null);
+
+        return (float) $cart->items->sum(fn ($item): float => $item->product && $item->plan ? (clone $item)->setRelation('cart', $plain)->price->total * $item->quantity : 0);
+    }
+
     /** Why this cart does not get it, as a key of our words; null when it does. */
     public static function why(Deal $deal, Cart $cart, ?User $user): ?string
     {
@@ -84,12 +92,14 @@ class Deals
         if (! $deal->isFor($user)) {
             return 'not_you';
         }
+        if ($why = Doors::guards($deal, $user)) {
+            return $why;
+        }
         if ($cart->items->sum('quantity') < $deal->least_items) {
             return 'more_items';
         }
         if ($deal->least_sum > 0) {
-            $plain = (clone $cart)->setAttribute('coupon_id', null);
-            if ($cart->currency_code !== config('settings.default_currency') || $cart->items->sum(fn ($item): float => $item->product && $item->plan ? (clone $item)->setRelation('cart', $plain)->price->total * $item->quantity : 0) < $deal->least_sum) {
+            if ($cart->currency_code !== config('settings.default_currency') || self::sum($cart) < $deal->least_sum) {
                 return 'more_sum';
             }
         }
